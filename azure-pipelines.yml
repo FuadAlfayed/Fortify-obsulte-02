@@ -1,0 +1,36 @@
+trigger:
+- main
+
+pool:
+  name: Default
+  demands:
+    - agent.name -equals desya-local
+    # - agent.name -equals dast-254
+
+steps:
+#- task: PowerShell@2
+#  displayName: Scanning SAST8
+#  inputs:
+#    targetType: 'inline'
+#    script: |
+#      ./scanning-sast.ps1
+
+# Uncomment if neededd
+- task: Bash@3
+  displayName: Scanning DAST
+  inputs:
+    targetType: 'inline'
+    script: |
+      chmod +x ./scandast.sh
+      ./scandast.sh
+
+
+# - task: FortifyScanCentralSAST@7
+#   inputs:
+#     scanCentralCtrlUrl: 'http://10.100.34.250:8280/scancentral-ctrl/'
+#     scanCentralClientToken: 'P@ssw0rd*123456'
+#     sscUrl: 'http://10.100.34.250:8280/ssc'
+#     sscCiToken: '235ed78d-aed6-47b3-ab28-4ecca9c225c3'
+#     uploadToSSC: true
+#     applicationName: 'riches-demo'
+#     applicationVersion: '1.0'
